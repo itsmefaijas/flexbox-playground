@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Flexbox Playground — learn and build CSS flex layouts</title>
+<meta name="description" content="Try every CSS flexbox property live, see a plain-English explanation of each value, test right-to-left layouts for Arabic, use layout recipes, and copy clean CSS.">
+<link rel="stylesheet" href="styles.css"></head>
+<body>
+<header class="top"><h1>Flexbox Playground</h1><p>Change a property, watch the layout, copy the CSS</p></header>
+<main>
+<section class="card layout">
+  <div class="ctrl" id="ctrl">
+    <h2>Container</h2>
+    <div id="containerCtrls"></div>
+    <label><input id="rtl" type="checkbox"> Right-to-left (Arabic page)</label>
+    <label>Items <input id="count" type="number" min="1" max="20" value="5"></label>
+    <h2>Item <span id="selName">1</span></h2>
+    <div id="itemCtrls"></div>
+  </div>
+  <div>
+    <div id="box" aria-label="Flex container preview"></div>
+    <p class="note">Click an item to edit it. Drag the corner of the box to resize.</p>
+  </div>
+</section>
+<section class="card"><h2>Recipes</h2><div class="recipes" id="recipes"></div><p class="note" id="recipeNote"></p></section>
+<section class="card"><h2>CSS</h2><pre id="css"></pre><button class="primary" id="copy" type="button">Copy CSS</button><button id="reset" type="button">Reset</button></section>
+</main>
+<footer class="note">Built by Faijas Thacharakkal · <a href="https://github.com/itsmefaijas/flexbox-playground">Source on GitHub</a> · MIT</footer>
+<script src="flex.js"></script><script src="app.js"></script>
+</body></html>

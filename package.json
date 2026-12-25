@@ -1,0 +1,1 @@
+{ "name": "flexbox-playground", "version": "1.0.0", "private": true, "description": "Interactive CSS flexbox playground with explanations, recipes and RTL", "scripts": { "test": "node --test" }, "author": "Faijas Thacharakkal", "license": "MIT" }
