@@ -10,7 +10,11 @@ Learn and build CSS flexbox layouts by changing properties and watching the resu
 - Items: click any item to set `order`, `flex-grow`, `flex-shrink`, `flex-basis` (validated), `align-self`, `margin-inline-start`
 - 1–20 items of different sizes; resize the container by dragging its corner
 - Right-to-left switch to see how layouts flip on Arabic pages
-- Recipes: navigation bar, perfect centre, wrapping card grid, sidebar + content, push last item, footer at bottom
+- Recipes: navigation bar, perfect centre, wrapping card grid, sidebar + content, push last item, media object, equal columns, chat bubbles, footer at bottom
+- Challenges: five small layout puzzles that tick when you solve them
+- Items as numbers, same-size boxes or real menu text
+- Code as CSS, CSS with the `flex:` shorthand, Tailwind classes with HTML, or plain HTML; your own selector
+- Share link
 - Copy clean CSS without default values
 
 ## Use it in code

@@ -21,6 +21,7 @@
     <div id="containerCtrls"></div>
     <label><input id="rtl" type="checkbox"> Right-to-left (Arabic page)</label>
     <label>Items <input id="count" type="number" min="1" max="20" value="5"></label>
+    <label>Item content <select id="sizes"><option value="mixed">Mixed sizes</option><option value="same">Same size</option><option value="text">Real text</option></select></label>
     <h2>Item <span id="selName">1</span></h2>
     <div id="itemCtrls"></div>
   </div>
@@ -30,7 +31,15 @@
   </div>
 </section>
 <section class="card"><h2>Recipes</h2><div class="recipes" id="recipes"></div><p class="note" id="recipeNote"></p></section>
-<section class="card"><h2>CSS</h2><pre id="css"></pre><button class="primary" id="copy" type="button">Copy CSS</button><button id="reset" type="button">Reset</button></section>
+<section class="card">
+  <h2>Challenges</h2>
+  <p class="note">Make the layout with the container settings. You get a tick when it matches.</p>
+  <div class="recipes" id="challenges"></div>
+  <p id="chMsg" aria-live="polite"></p>
+</section>
+<section class="card"><h2>Code</h2>
+  <div class="row"><label class="field">Format<select id="fmt"><option value="css">CSS</option><option value="short">CSS with flex shorthand</option><option value="tw">Tailwind (HTML)</option><option value="html">HTML</option></select></label><label class="field">Selector<input id="selector" value=".container"></label></div>
+  <pre id="css"></pre><button class="primary" id="copy" type="button">Copy</button><button id="share" type="button">Copy share link</button><button id="reset" type="button">Reset</button><span class="note" id="shareMsg"></span></section>
 </main>
 <footer class="note">Built by Faijas Thacharakkal · <a href="https://github.com/itsmefaijas/flexbox-playground">Source on GitHub</a> · MIT · <a href="https://github.com/itsmefaijas">More projects</a></footer>
 <script src="flex.js"></script><script src="app.js"></script>

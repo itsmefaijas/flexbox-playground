@@ -23,3 +23,24 @@ test('push recipe emits margin', () => {
   const r = F.RECIPES['Push last item'];
   assert.match(F.css(r.container, r.items), /:nth-child\(3\) \{\n  margin-inline-start: auto;/);
 });
+
+test('shorthand css, tailwind and html', () => {
+  const items = [{ 'flex-grow': '1', 'flex-basis': '200px' }, { 'align-self': 'center' }];
+  assert.equal(F.cssShort({ gap: '8px' }, items, '.row'), '.row {\n  display: flex;\n  gap: 8px;\n}\n\n.row > :nth-child(1) {\n  flex: 1 1 200px;\n}\n\n.row > :nth-child(2) {\n  align-self: center;\n}');
+  const tw = F.tailwind({ 'flex-direction': 'column', 'justify-content': 'space-between', gap: '16px' }, [{ 'flex-grow': '1' }, { 'flex-shrink': '0', 'flex-basis': '200px', 'margin-inline-start': 'auto' }, { order: '-1' }]);
+  assert.equal(tw.container, 'flex flex-col justify-between gap-4');
+  assert.deepEqual(tw.items, ['grow', 'shrink-0 basis-[200px] ms-auto', '-order-1']);
+  assert.equal(F.tailwind({ gap: '6px' }, []).container, 'flex gap-[6px]');
+  assert.equal(F.html(2, '.nav'), '<div class="nav">\n  <div>Item 1</div>\n  <div>Item 2</div>\n</div>');
+  assert.match(F.html(2, '', tw), /<div class="flex flex-col/);
+});
+
+test('challenges and share links', () => {
+  const ch = F.CHALLENGES[0];
+  assert.deepEqual(F.check({ 'justify-content': 'center' }, ch.goal), { done: false, left: 1 });
+  assert.deepEqual(F.check({ 'justify-content': 'center', 'align-items': 'center' }, ch.goal), { done: true, left: 0 });
+  const back = F.unpack('#' + F.pack({ 'justify-content': 'center', 'flex-direction': 'row' }, [{ 'flex-grow': '2' }, { 'flex-basis': 'evil;}' }]));
+  assert.deepEqual(back, { container: { 'justify-content': 'center' }, items: [{ 'flex-grow': '2' }, {}] });
+  assert.equal(F.unpack('#nope'), null);
+  assert.ok(Object.keys(F.RECIPES).length >= 9);
+});
